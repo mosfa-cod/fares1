@@ -1,0 +1,133 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصنع العباقرة | البروفيسور مصطفى 🚀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body { background: #020617; font-family: 'Cairo', sans-serif; color: white; min-height: 100vh; margin: 0; padding: 20px; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; }
+        
+        textarea { 
+            background: #011627 !important; color: #adff2f !important; 
+            font-family: 'Fira Code', monospace; resize: none; 
+            border: 2px solid #1e293b; padding: 20px; width: 100%; height: 400px;
+            outline: none; border-radius: 20px; font-size: 14px; line-height: 1.6;
+        }
+        
+        .preview-screen { 
+            background: white; border-radius: 20px; min-height: 400px; 
+            color: #1e293b; overflow: auto; padding: 25px; 
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.1); border: 5px solid #334155;
+        }
+
+        .quick-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 1px solid #475569; padding: 12px 20px;
+            border-radius: 15px; font-size: 13px; cursor: pointer; transition: 0.3s;
+            color: #e2e8f0; font-weight: bold;
+        }
+        .quick-btn:hover { border-color: #38bdf8; color: #38bdf8; transform: translateY(-3px); }
+        .btn-clear { background: #7f1d1d; border-color: #f87171; }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        <div class="glass p-6 flex justify-between items-center border-b-4 border-sky-500">
+            <div>
+                <h1 class="text-3xl font-black text-sky-400">مصنع المواقع 🏗️</h1>
+                <p class="text-xs text-gray-400 uppercase">بإشراف الخبير التربوي: مصطفى دحروج</p>
+            </div>
+            <div class="text-4xl animate-pulse">🛠️</div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 px-2">
+            <button class="quick-btn" onclick="injectCode('base')">1. بناء الأرضية 🏗️</button>
+            <button class="quick-btn" onclick="injectCode('traffic')">2. إشارة مرور 🚦</button>
+            <button class="quick-btn" onclick="injectCode('lamp')">3. مصباح سحري 💡</button>
+            <button class="quick-btn" onclick="injectCode('glow')">4. اسم يلمع ✨</button>
+            <button class="quick-btn" onclick="injectCode('secret')">5. المهمة السرية 🕵️‍♂️</button>
+            <button class="quick-btn btn-clear" onclick="clearAll()">مسح الكل 🗑️</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="space-y-2">
+                <span class="text-[11px] font-black text-sky-300 uppercase px-2">محرر الأكواد (مكعباتك هنا)</span>
+                <textarea id="editor" oninput="update()" placeholder="اضغط على زر للبدء..."></textarea>
+            </div>
+
+            <div class="space-y-2">
+                <span class="text-[11px] font-black text-emerald-400 uppercase block px-2 text-left">شاشة العرض الحية</span>
+                <div id="preview" class="preview-screen">
+                    <div class="text-center opacity-30 py-24">
+                        <p class="text-xl">المصنع بانتظار أوامرك يا بطل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass p-5 flex items-center gap-6 border-r-8 border-emerald-500">
+            <div class="text-6xl">🤖</div>
+            <div class="flex-1">
+                <p id="spark-voice" class="text-sm font-bold">
+                    يا أبطال! المهمة السرية وصلت. ابحثوا عن كلمة red المكررة في الكود وغيروها لـ white لتكشفوا المفاجأة! أنتم عباقرة.
+                </p>
+                <button onclick="speak()" class="mt-2 bg-emerald-600 text-white text-[10px] px-4 py-1 rounded-full font-bold">اسمع تعليمات سبارك 🔊</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const editor = document.getElementById('editor');
+        const preview = document.getElementById('preview');
+
+        function update() {
+            preview.innerHTML = editor.value || '<p class="text-gray-400 text-center py-24">المصنع متوقف..</p>';
+        }
+
+        function clearAll() {
+            editor.value = '';
+            update();
+        }
+
+        function injectCode(type) {
+            let code = "";
+            
+            if(type === 'base') {
+                code = `\n<center>\n  <h1> مبرمج بطل في أكاديمية البروفيسور مصطفى </h1>\n  <hr>\n</center>\n`;
+            }
+            
+            if(type === 'traffic') {
+                code = `\n\n<div style="display:flex; gap:10px; justify-content:center; padding:10px; background:#333; border-radius:15px; width:fit-content; margin:auto;">\n  <div style="width:30px; height:30px; background:red; border-radius:50%; box-shadow: 0 0 15px red;"></div>\n  <div style="width:30px; height:30px; background:yellow; border-radius:50%;"></div>\n  <div style="width:30px; height:30px; background:green; border-radius:50%;"></div>\n</div>\n`;
+            }
+            
+            if(type === 'lamp') {
+                code = `\n\n<div style="text-align:center;">\n  <button style="font-size:40px; background:none; border:none; cursor:pointer;" onclick="this.textContent = (this.textContent === '💡') ? '🌑' : '💡'"> 🌑 </button>\n  <p>اضغط لتغيير الوقت!</p>\n</div>\n`;
+            }
+            
+            if(type === 'glow') {
+                code = `\n\n<h2 style="color: #38bdf8; text-shadow: 0 0 10px #38bdf8; text-align:center;"> [ اكتب اسمك هنا ] </h2>\n`;
+            }
+// 5. المهمة السرية (خفية تماماً للبحث والاستكشاف)
+            if(type === 'secret') {
+                code = `\n\n<div style="background: red; padding: 20px; border-radius: 20px; text-align: center; border: 4px solid orange;">\n  \n  \n  <h2 style="color: green;"> تهانينا! أنت مبرمج عبقري ومكتشف أسرار 🏆 </h2>\n  \n  <p style="color: white; font-weight: bold;"> \n    يا بطل، هناك رسالة خفية فوقي بلون (red).. \n    ابحث عنها في الكود وغير لونها لـ (yellow) لتقرأها! \n  </p>\n</div>\n`;
+            }
+
+            editor.value += code;
+            update();
+            // صوت نجاح بسيط عند إضافة الكود
+            new Audio('https://www.myinstants.com/media/sounds/level-up-bonus_JSD7pE6.mp3').play().catch(()=>{});
+        }
+
+        function speak() {
+            const msg = document.getElementById('spark-voice').innerText;
+            const talk = new SpeechSynthesisUtterance(msg);
+            talk.lang = 'ar-SA';
+            window.speechSynthesis.speak(talk);
+        }
+    </script>
+</body>
+</html>
